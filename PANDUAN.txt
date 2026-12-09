@@ -1,0 +1,44 @@
+HIKING GO - PAKET OFFLINE (PWA)
+================================
+
+ISI FOLDER
+  index.html      aplikasi (Tailwind sudah tertanam, tanpa CDN)
+  sw.js           service worker (cache otomatis untuk mode offline)
+  manifest.json   data install aplikasi ("Add to Home Screen")
+  icons/          ikon aplikasi 192, 512, dan maskable
+
+CARA PAKAI
+  Service worker hanya aktif lewat HTTPS atau localhost, tidak bisa dari file yang
+  dibuka langsung (file://). Pilih salah satu:
+
+  A. Hosting gratis (disarankan, bisa dipasang di HP)
+     - Netlify: buka app.netlify.com/drop, lalu seret folder ini ke halaman itu.
+     - GitHub Pages: upload isi folder ke repo, aktifkan Pages.
+     - Cloudflare Pages / Vercel: upload folder ini sebagai situs statis.
+
+  B. Dijalankan di komputer sendiri
+     Buka terminal di folder ini, lalu jalankan:
+        python3 -m http.server 8080
+     Buka http://localhost:8080
+
+LANGKAH PENTING
+  1. Buka aplikasi sekali saat ONLINE. Saat itu semua file disimpan ke cache.
+     Font Plus Jakarta Sans dan gambar latar juga ikut tersimpan.
+  2. Setelah itu aplikasi bisa dibuka tanpa internet, termasuk saat HP mode pesawat.
+  3. Install ke HP:
+     - Android (Chrome): menu titik tiga > "Install app" / "Add to Home screen".
+     - iPhone (Safari): tombol Bagikan > "Add to Home Screen".
+
+CATATAN
+  - Data (profil, log, tantangan, jalur GPS) tersimpan di perangkat dan tidak ikut
+    ter-update saat aplikasi diperbarui. Gunakan Pengaturan > Backup untuk cadangan.
+  - GPS di HP butuh izin lokasi dan HTTPS (hosting di atas sudah HTTPS).
+  - Kalau kamu mengubah index.html, naikkan angka VERSION di sw.js (mis. 'v2')
+    supaya cache lama diganti.
+  - Tanpa internet saat pertama kali dibuka, font berganti ke font bawaan perangkat
+    dan gambar latar tidak muncul. Layout dan fitur tetap normal.
+
+ALTERNATIF: hiking-go-offline.html (satu file)
+  Semua kode ada dalam satu file, bisa dibuka langsung dari penyimpanan tanpa
+  internet. Bedanya, tidak ada service worker, jadi tidak bisa di-install sebagai
+  aplikasi.
